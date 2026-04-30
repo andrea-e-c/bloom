@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-playfair: 'Playfair Display', Georgia, serif;
+  --font-cormorant: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* ── Paper grain texture ───────────────────────────────────────── */
+.paper-texture {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"),
+    linear-gradient(160deg, #f7f0dc 0%, #f0e6c8 40%, #f5edd8 100%);
+}
+
+/* ── Ornamental double-rule border ─────────────────────────────── */
+.card-frame {
+  box-shadow:
+    0 0 0 1px #c9932d,
+    0 0 0 5px #f7f0dc,
+    0 0 0 6px #c9932d,
+    0 8px 40px rgba(0,0,0,0.45),
+    0 2px 8px rgba(0,0,0,0.2);
+}
+
+/* ── Inner ornamental border ───────────────────────────────────── */
+.inner-frame {
+  box-shadow:
+    inset 0 0 0 1px #c9932d40,
+    inset 0 0 0 6px transparent,
+    inset 0 0 0 7px #c9932d30;
+}
+
+/* ── Small caps label utility ──────────────────────────────────── */
+.label-caps {
+  font-family: var(--font-cormorant);
+  font-variant: small-caps;
+  letter-spacing: 0.18em;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+/* ── Gold rule divider ─────────────────────────────────────────── */
+.gold-rule {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c9932d88, #c9932d, #c9932d88, transparent);
+}
+
+/* ── Thin botanical vine rule ──────────────────────────────────── */
+.vine-rule {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #4a7c59;
+}
+.vine-rule::before,
+.vine-rule::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #4a7c5966, #4a7c59, #4a7c5966, transparent);
+}
+
+/* ── Shimmer animation for loading state ───────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -600px 0; }
+  100% { background-position:  600px 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, #e8dfc2 25%, #f5eccd 50%, #e8dfc2 75%);
+  background-size: 600px 100%;
+  animation: shimmer 1.6s infinite linear;
+  border-radius: 3px;
+}
+
+/* ── Fade-in ────────────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up {
+  animation: fadeUp 0.7s ease both;
+}
+
+/* ── Scroll styling ─────────────────────────────────────────────── */
+html, body {
+  scroll-behavior: smooth;
+}
+body {
+  background-color: #0f2317;
+}
+
+/* ── iOS iframe geolocation fix ─────────────────────────────────── */
+iframe {
+  display: block;
+}
