@@ -22,6 +22,15 @@ export default function Home() {
   const [fetching,     setFetching]     = useState(false);
   const [fetchError,   setFetchError]   = useState(null);
 
+  // Clear stale data when location is reset
+  useEffect(() => {
+    if (status === 'idle') {
+      setPhenoData(null);
+      setLocationName('your area');
+      setFetchError(null);
+    }
+  }, [status]);
+
   // Fetch phenology data whenever we get a location
   useEffect(() => {
     if (status !== 'ready' || !location) return;

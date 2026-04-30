@@ -15,7 +15,7 @@ const STORAGE_KEY = 'bloom_location_v1';
  *   'error'       → something unexpected went wrong
  */
 export function useLocation() {
-  const [status,   setStatus]   = useState('idle');
+  const [status, setStatus] = useState('idle');
   const [location, setLocation] = useState(null);  // { lat, lng, source, label }
   const [zipInput, setZipInput] = useState('');
   const [zipError, setZipError] = useState('');
@@ -26,22 +26,21 @@ export function useLocation() {
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored) {
         const parsed = JSON.parse(stored);
-        if (parsed?.lat && parsed?.lng) {
+        if (parsed && parsed.lat && parsed.lng) {
           setLocation(parsed);
           setStatus('ready');
           return;
         }
       }
-    } catch { /* ignore */ }
+    } catch (error) { /* ignore */ }
 
     // No stored location — try geolocation
     requestGeolocation();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // ── Browser geolocation ───────────────────────────────────────────
   const requestGeolocation = useCallback(() => {
-    if (!navigator?.geolocation) {
+    if (!navigator.geolocation) {
       setStatus('denied');
       return;
     }
@@ -49,10 +48,10 @@ export function useLocation() {
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         const loc = {
-          lat:    pos.coords.latitude,
-          lng:    pos.coords.longitude,
+          lat: pos.coords.latitude,
+          lng: pos.coords.longitude,
           source: 'geolocation',
-          label:  null,   // reverse geocode happens server-side
+          label: null,   // reverse geocode happens server-side
         };
         persist(loc);
         setLocation(loc);
@@ -63,7 +62,7 @@ export function useLocation() {
         console.warn('Geolocation error:', err.code, err.message);
         setStatus('denied');
       },
-      { timeout: 8000, maximumAge: 600_000 }
+      { timeout: 8000, maximumAge: 600000 }
     );
   }, []);
 
@@ -85,22 +84,22 @@ export function useLocation() {
         return;
       }
       const data = await res.json();
-      const place = data.places?.[0];
+      const place = data && data.places && data.places[0];
       if (!place) {
         setZipError('Could not find coordinates for that ZIP code.');
         setStatus('denied');
         return;
       }
       const loc = {
-        lat:    parseFloat(place.latitude),
-        lng:    parseFloat(place.longitude),
+        lat: parseFloat(place.latitude),
+        lng: parseFloat(place.longitude),
         source: 'zip',
-        label:  `${place['place name']}, ${place['state abbreviation']}`,
+        label: `${place['place name']}, ${place['state abbreviation']}`,
       };
       persist(loc);
       setLocation(loc);
       setStatus('ready');
-    } catch {
+    } catch (error) {
       setZipError('Network error — please try again.');
       setStatus('denied');
     }
@@ -108,13 +107,14 @@ export function useLocation() {
 
   // ── Reset (let user change location) ─────────────────────────────
   const reset = useCallback(() => {
-    try { localStorage.removeItem(STORAGE_KEY); } catch { /* ignore */ }
+    try { localStorage.removeItem(STORAGE_KEY); } catch (error) { /* ignore */ }
     setLocation(null);
-    setStatus('idle');
     setZipInput('');
     setZipError('');
-    requestGeolocation();
-  }, [requestGeolocation]);
+    // Use 'idle' so the setup screen shows both options (geo button + zip).
+    // The useEffect only runs on mount, so this won't auto-fire geolocation again.
+    setStatus('idle');
+  }, []);
 
   return {
     status,       // 'idle' | 'requesting' | 'ready' | 'denied' | 'error'
@@ -131,5 +131,5 @@ export function useLocation() {
 function persist(loc) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(loc));
-  } catch { /* ignore — private browsing etc */ }
+  } catch (error) { /* ignore — private browsing etc */ }
 }
