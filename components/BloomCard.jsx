@@ -116,13 +116,13 @@ export default function BloomCard({ data, locationName, onReset }) {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: '1fr 148px',
+              gridTemplateColumns: '3fr 1fr',
               gap: '0 18px',
               alignItems: 'start',
             }}
           >
             {/* Text */}
-            <div>
+            <div style={{ position: 'relative', zIndex: 2 }}>
               <h2
                 className="font-display"
                 style={{
@@ -195,8 +195,16 @@ export default function BloomCard({ data, locationName, onReset }) {
               </a>
             </div>
 
-            {/* Illustration — floated right, slightly taller than the label area */}
-            <div style={{ height: '190px', marginTop: '-4px' }}>
+            {/* Illustration — oversized, bleeds left into text column */}
+            <div style={{
+              height: '280px',
+              width: '260px',
+              marginLeft: '-110px',
+              marginTop: '-20px',
+              position: 'relative',
+              zIndex: 1,
+              overflow: 'visible',
+            }}>
               <BotanicalIllustration
                 kingdom={current.kingdom}
                 phenophase={current.phenophase}

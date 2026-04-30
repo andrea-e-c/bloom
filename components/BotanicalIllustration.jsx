@@ -21,9 +21,10 @@ function detectVariant(kingdom, phenophase, commonName) {
   }
 
   // Plants
-  if (phase.includes('flower') || phase.includes('bloom') || phase.includes('pollen')) return 'flower';
+  if (phase.includes('open flower') || phase.includes('flowering') || phase.includes('bloom')) return 'flower';
   if (phase.includes('colored') || phase.includes('falling')) return 'autumn';
   if (phase.includes('fruit')) return 'fruit';
+  if (phase.includes('pollen') || phase.includes('flower bud')) return 'leaf';
   return 'leaf';
 }
 
@@ -31,7 +32,7 @@ function detectVariant(kingdom, phenophase, commonName) {
 
 function FlowerIllustration() {
   return (
-    <svg viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
+    <svg viewBox="80 55 160 195" xmlns="http://www.w3.org/2000/svg" className="w-full h-full block" preserveAspectRatio="xMidYMid meet">
       <defs>
         <radialGradient id="petalGrad" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stopColor="#f0c4a8" />
@@ -106,7 +107,7 @@ function FlowerIllustration() {
 
 function LeafIllustration() {
   return (
-    <svg viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
+    <svg viewBox="40 30 180 220" xmlns="http://www.w3.org/2000/svg" className="w-full h-full block" preserveAspectRatio="xMidYMid meet">
       <defs>
         <linearGradient id="leafGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#7aad85" />
@@ -173,7 +174,7 @@ function LeafIllustration() {
 
 function ButterflyIllustration() {
   return (
-    <svg viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
+    <svg viewBox="35 48 250 165" xmlns="http://www.w3.org/2000/svg" className="w-full h-full block" preserveAspectRatio="xMidYMid meet">
       <defs>
         <linearGradient id="wingTopL" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#e8813a" />
@@ -268,7 +269,7 @@ function ButterflyIllustration() {
 
 function BirdIllustration() {
   return (
-    <svg viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
+    <svg viewBox="40 100 280 110" xmlns="http://www.w3.org/2000/svg" className="w-full h-full block" preserveAspectRatio="xMidYMid meet">
       <defs>
         <linearGradient id="branchGrad" x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stopColor="#6b4226"/>
@@ -328,7 +329,7 @@ function BirdIllustration() {
 function CreatureIllustration() {
   // Generic — a delicate moth / firefly style
   return (
-    <svg viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
+    <svg viewBox="50 65 225 170" xmlns="http://www.w3.org/2000/svg" className="w-full h-full block" preserveAspectRatio="xMidYMid meet">
       <defs>
         <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stopColor="#e8f4a0" stopOpacity="0.9"/>
@@ -379,7 +380,7 @@ function CreatureIllustration() {
 
 function AutumnIllustration() {
   return (
-    <svg viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
+    <svg viewBox="50 55 230 180" xmlns="http://www.w3.org/2000/svg" className="w-full h-full block" preserveAspectRatio="xMidYMid meet">
       <defs>
         <linearGradient id="aLeaf1" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#e8813a"/>
@@ -449,7 +450,7 @@ function AutumnIllustration() {
 
 function FruitIllustration() {
   return (
-    <svg viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
+    <svg viewBox="70 55 160 130" xmlns="http://www.w3.org/2000/svg" className="w-full h-full block" preserveAspectRatio="xMidYMid meet">
       <defs>
         <radialGradient id="berryGrad" cx="35%" cy="30%" r="65%">
           <stop offset="0%" stopColor="#e04040"/>
@@ -520,7 +521,7 @@ export default function BotanicalIllustration({ kingdom, phenophase, commonName 
   const variant = detectVariant(kingdom, phenophase, commonName);
 
   return (
-    <div className="w-full h-full flex items-center justify-center">
+    <div className="w-full h-full">
       {variant === 'flower'    && <FlowerIllustration />}
       {variant === 'leaf'      && <LeafIllustration />}
       {variant === 'butterfly' && <ButterflyIllustration />}
