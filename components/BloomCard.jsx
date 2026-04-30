@@ -246,10 +246,14 @@ export default function BloomCard({ data, locationName, onReset }) {
             </p>
           </div>
 
-          {/* Phenophase tag */}
+          {/* Phenophase tag — links to iNaturalist observations for this species */}
           <div className="flex justify-center mt-3">
-            <span
-              className="label-caps px-3 py-1"
+            <a
+              href={`https://www.inaturalist.org/observations?taxon_name=${encodeURIComponent(current.latinName || current.commonName)}&quality_grade=research`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="label-caps px-3 py-1 transition-all"
+              title="See recent observations on iNaturalist"
               style={{
                 background: '#1a3a28',
                 color: '#7aad85',
@@ -257,10 +261,20 @@ export default function BloomCard({ data, locationName, onReset }) {
                 fontSize: '0.58rem',
                 letterSpacing: '0.2em',
                 border: '1px solid #4a7c5940',
+                textDecoration: 'none',
+                cursor: 'pointer',
+              }}
+              onMouseOver={e => {
+                e.currentTarget.style.background = '#c9932d';
+                e.currentTarget.style.color = '#0f2317';
+              }}
+              onMouseOut={e => {
+                e.currentTarget.style.background = '#1a3a28';
+                e.currentTarget.style.color = '#7aad85';
               }}
             >
-              {current.phenophase}
-            </span>
+              {current.phenophase} ↗
+            </a>
           </div>
         </div>
 
