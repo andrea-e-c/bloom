@@ -12,37 +12,6 @@
 3. It shows you one beautifully-designed card: what's happening *now*, and what's coming *soon*
 4. If NPN has no recent data for your area, it falls back to a curated seasonal calendar
 
----
-
-## Deploy to Vercel (step-by-step)
-
-### 1 — Push to GitHub
-
-```bash
-cd /path/to/bloom    # wherever you saved this folder
-git init
-git add .
-git commit -m "Initial commit"
-# Create a new repo on github.com, then:
-git remote add origin https://github.com/YOUR_USERNAME/bloom.git
-git push -u origin main
-```
-
-### 2 — Connect to Vercel
-
-1. Go to [vercel.com](https://vercel.com) and sign in (free account)
-2. Click **Add New → Project**
-3. Import your `bloom` GitHub repo
-4. Vercel auto-detects Next.js — click **Deploy**
-5. Done. You'll get a URL like `bloom-xyz.vercel.app` in ~60 seconds
-
-No environment variables are needed — the app uses only free, open APIs.
-
-### 3 — (Optional) Custom domain
-
-In Vercel: Settings → Domains → add your domain (e.g. `bloom.yourdomain.com`).
-
----
 
 ## Embed on Squarespace
 
